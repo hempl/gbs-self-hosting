@@ -2,7 +2,7 @@
 
 # Script Vars
 REPO_URL="https://git-codecommit.eu-central-1.amazonaws.com/v1/repos/gbs-sh"
-APP_DIR=~/gbs-sh
+APP_DIR=~/gbs-self-hosting
 
 # Clone the Git repository
 if [ -d "$APP_DIR" ]; then

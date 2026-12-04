@@ -5,8 +5,8 @@ DOMAIN_NAME="yourdomainname.com" # replace with your own
 EMAIL="your.address@domain.com" # replace with your own
 
 # Script Vars
-APP_DIR=~/gbs-sh
-APP_NAME=gbs-sh
+APP_DIR=~/gbs-self-hosting
+APP_NAME=gbs-self-hosting
 
 cd $APP_DIR
 

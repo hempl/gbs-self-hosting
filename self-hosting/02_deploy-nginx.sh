@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Script Vars
-APP_DIR=~/gbs-sh
+APP_DIR=~/gbs-self-hosting
 
 cd $APP_DIR
 

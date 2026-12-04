@@ -58,7 +58,38 @@ sudo apt update
 apt upgrade
 ```
 
-## Get the repo gbs-sh
+## Make sure that you work not on **root** but **gbsadmin**
+
+First you'll need a non-root user with sudo privileges. (Don't use your root user for security reasons!)
+
+```
+adduser gbsadmin
+# Let us add the <new-user> to the sudo group to get the sudo privileges.
+usermod -aG sudo gbsadmin
+# Now let us add SSH key for the new user so that next time we can connect to droplet using <new-user>
+# using SSH. Switch the user from root to using,
+su - <newuser>
+# Create a directory .ssh into home dir. Change permissions for that dir. Follow the commands,
+sudo mkdir ~/.ssh
+sudo chmod 700 ~/.ssh
+# Create a file named authorized_keys and paste your SSH key in there. Also change the permission for it.
+sudo vi ~/.ssh/authorized_keys
+sudo chmod 600 ~/.ssh/authorized_keys
+```
+
+You can now login your droplet using,
+
+```bash
+ssh <new-user>@<your-domain-name>
+```
+
+## Get the repo gbs-self-hosting
+
+### Clone repo from public GitHub repository
+
+`git clone https://github.com/hempl/gbs-self-hosting.git`
+
+### Former private AWS CodeCommit repository
 
 ```
 # install aws-cli
@@ -79,7 +110,7 @@ cp -r gbs-sh/self-hosting .
 cd gbs-sh/self-hosting
 bash 01_deploy-repo.sh
 
-cd gbs-sh
+cd gbs-self-hosting
 ```
 
 You should see the following files:
@@ -90,6 +121,8 @@ globals.d.ts   package.json    postcss.config.mjs  prisma.config.ts  README.md  
 ```
 
 Copy self-hosting folder one level up and continue.
+
+`cp -r self-hosting ..`
 
 ## Deploy and configure reverse-proxy (nginx)
 
@@ -211,28 +244,7 @@ And the external interface (ganeshyoga-booking open area = your-provided-domain.
 
 # Implement PM2 - Daemon Process Manager
 
-First you'll need a non-root user with sudo privileges. (Don't use your root user for security reasons!)
 
-```
-adduser gbsuser
-# Let us add the <new-user> to the sudo group to get the sudo privileges.
-usermod -aG sudo gbsuser
-# Now let us add SSH key for the new user so that next time we can connect to droplet using <new-user>
-# using SSH. Switch the user from root to using,
-su - <newuser>
-# Create a directory .ssh into home dir. Change permissions for that dir. Follow the commands,
-sudo mkdir ~/.ssh
-sudo chmod 700 ~/.ssh
-# Create a file named authorized_keys and paste your SSH key in there. Also change the permission for it.
-sudo vi ~/.ssh/authorized_keys
-sudo chmod 600 ~/.ssh/authorized_keys
-```
-
-You can now login your droplet using,
-
-```bash
-ssh <new-user>@<your-domain-name>
-```
 
 # OLDSTUFF REWORK NEEDED Setup of GBS Infrastructure
 
