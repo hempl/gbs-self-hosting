@@ -27,6 +27,8 @@ if [ ! -f /etc/letsencrypt/ssl-dhparams.pem ]; then
 fi
 
 # Create Nginx config with reverse proxy, SSL support, rate limiting, and streaming support
+sudo touch /etc/nginx/sites-available/$APP_NAME
+sudo chmod o+rw /etc/nginx/sites-available/$APP_NAME
 sudo cat > /etc/nginx/sites-available/$APP_NAME <<EOL
 limit_req_zone \$binary_remote_addr zone=mylimit:10m rate=10r/s;
 

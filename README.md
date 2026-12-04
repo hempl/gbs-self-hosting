@@ -102,12 +102,12 @@ curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash
 # setup .gitconfig and .aws/config and .aws/certificate
 # IMPORTANT HINT: You get these files transfered in a secure way!
 
-# and clone repository gbs-sh
-git clone "https://git-codecommit.eu-central-1.amazonaws.com/v1/repos/gbs-sh"
+# and clone repository gbs-self-hosting
+git clone "https://git-codecommit.eu-central-1.amazonaws.com/v1/repos/gbs-self-hosting"
 
-cp -r gbs-sh/self-hosting .
+cp -r gbs-self-hosting/self-hosting .
 
-cd gbs-sh/self-hosting
+cd gbs-self-hosting/self-hosting
 bash 01_deploy-repo.sh
 
 cd gbs-self-hosting
@@ -142,7 +142,7 @@ EMAIL="your.address@domain.com" # replace with your own
 ###
 
 bash 03_configure-nginx.sh
-### file missing: "/etc/letsencrypt/options-ssl-nginx.conf" failed (2: No such file or directory) in /etc/nginx/sites-enabled/gbs-sh:17
+### file missing: "/etc/letsencrypt/options-ssl-nginx.conf" failed (2: No such file or directory) in /etc/nginx/sites-enabled/gbs-self-hosting:17
 
 ### copy it from ~/self-hosting
 mv '<slash>etc<slash>letsencrypt<slash>options-ssl-nginx.conf' options-ssl-nginx.conf
@@ -150,9 +150,9 @@ mv options-ssl-nginx.conf /etc/letsencrypt/
 
 ### start script again
 bash 03_configure-nginx.sh
-# ln: failed to create symbolic link '/etc/nginx/sites-enabled/gbs-sh': File exists
+# ln: failed to create symbolic link '/etc/nginx/sites-enabled/gbs-self-hosting': File exists
 
-rm /etc/nginx/sites-enabled/gbs-sh
+rm /etc/nginx/sites-enabled/gbs-self-hosting
 bash 03_configure-nginx.sh
 ```
 
@@ -163,7 +163,7 @@ Now nginx should be up and running!
 ### Create your .env file
 
 ```
-cd ~/gbs-sh
+cd ~/gbs-self-hosting
 vi .env
 ```
 
@@ -254,10 +254,10 @@ And the external interface (ganeshyoga-booking open area = your-provided-domain.
    ssh root@your_server_ip
    ```
 
-2. **Download this repository gbs-sh**:
+2. **Download this repository gbs-self-hosting**:
 
    ```bash
-   git clone https://git-codecommit.eu-central-1.amazonaws.com/v1/repos/gbs-sh
+   git clone https://git-codecommit.eu-central-1.amazonaws.com/v1/repos/gbs-self-hosting
    ```
 
    **ToDo (HEM):** Move private AWS CodeCommit (git) repository to GitHub. At the moment you would have to install AWS cli, and modify the `.gitconfig` and `.aws/config`, `.aws/certificates` files in your `$HOME` directory on your local machine to get the git command above to work (see APPENDIX, AWS CodeCommit). I would have to setup a download-user in AWS IAM with very limited rigths if we don't switch to GitHub.
@@ -265,7 +265,7 @@ And the external interface (ganeshyoga-booking open area = your-provided-domain.
 3. **Modify the variables within the deployment scripts in folder `self-hosting`**:
 
    ```bash
-   cd gbs-sh/self-hosting
+   cd gbs-self-hosting/self-hosting
    vi 01_deploy-repo.sh
    # You shouldn't have to change anything.
 
@@ -280,7 +280,7 @@ And the external interface (ganeshyoga-booking open area = your-provided-domain.
 4. **Run deployment scripts 01\_... to 03\_... in folder `self-hosting`**:
 
    ```bash
-   cd gbs-sh/self-hosting
+   cd gbs-self-hosting/self-hosting
    chmod +x *.sh
    ./01_deploy-repo.sh
    ./02_deploy-nginx.sh
@@ -358,11 +358,11 @@ Page will be accessible under http://localhost:3000
 ## Build Next.js standalone application
 
 ```
-cd /gbs-sh
+cd /gbs-self-hosting
 
 ### install nvm (node version manager) then
 > nvm use      # switches to version specified in .nvmrc
-Found '/Users/$USER/gbs-sh/.nvmrc' with version <24.12.0>
+Found '/Users/$USER/gbs-self-hosting/.nvmrc' with version <24.12.0>
 Now using node v24.12.0 (npm v11.17.0)
 ```
 
