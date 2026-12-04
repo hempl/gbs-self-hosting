@@ -1,0 +1,228 @@
+"use client"
+
+import { add } from "date-fns"
+import { useLocale, useTranslations } from "next-intl"
+import { useActionState, useState } from "react"
+// DateTime components
+import * as React from "react"
+import { FieldError } from "@/components/form/field-error"
+import { Form } from "@/components/form/form"
+import { SubmitButton } from "@/components/form/submit-button"
+import { ActionState, EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state"
+import { QuantityStepper } from "@/components/quantity-input/quantity-stepper"
+import { SelectInput, SelectItem } from "@/components/select-input"
+import { DateTimePicker, TimePicker } from "@/components/ui/date-time-picker"
+import { Label } from "@/components/ui/label"
+import { LabelMandatory } from "@/components/ui/label-mandatory"
+import { Separator } from "@/components/ui/separator"
+import { Textarea } from "@/components/ui/textarea"
+import { InstructorDTO } from "@/features/instructor/queries/get-instructors"
+import { instructorsToSelectItems } from "@/features/instructor/utils/instructors-to-select-items"
+import { LocationDTO } from "@/features/location/queries/get-locations"
+import { locationsToSelectItems } from "@/features/location/utils/locations-to-select-items"
+// import { useRouter } from "@/i18n/navigation"
+import { getLocaleObjByLocaleStr } from "@/lib/date-fns"
+import { createDailySlots } from "../actions/create-daily-slots"
+import { SLOT_TOTAL_CAPACITY_DEFAULT } from "../constants"
+import { SlotWithMetadata } from "../types"
+
+type CreateDailySlotsFormProps = {
+  courseId: string
+  instructors: InstructorDTO[]
+  locations: LocationDTO[]
+  onCreateSlot?: (slot: SlotWithMetadata | undefined) => void
+}
+const CreateDailySlotsForm = ({ courseId, instructors, locations, onCreateSlot }: CreateDailySlotsFormProps) => {
+  const t = useTranslations("CreateDailySlotsForm")
+  const localeStr = useLocale()
+  const localeObj = getLocaleObjByLocaleStr(localeStr)
+
+  // const router = useRouter()
+
+  const instructorSelectItemEmpty: SelectItem[] = [{ label: "-----", value: "null" }]
+  const instructorSelectItems = instructorSelectItemEmpty.concat(instructorsToSelectItems(instructors))
+
+  const locationSelectItemEmpty: SelectItem[] = [{ label: "-----", value: "null" }]
+  const locationSelectItems = locationSelectItemEmpty.concat(locationsToSelectItems(locations))
+
+  const [actionState, action] = useActionState(createDailySlots.bind(null, courseId), EMPTY_ACTION_STATE)
+
+  const [numberOfSlots, setNumberOfSlots] = useState<number>(5)
+  const [fromDate, setFromDate] = useState<Date>(new Date())
+  const nowPlusNumberOfSlots = add(new Date(), { days: numberOfSlots })
+  const [toDate, setToDate] = useState<Date>(nowPlusNumberOfSlots)
+  const [lengthInMinutes, setLengthInMinutes] = useState<number>(90)
+  const [totalCapacity, setTotalCapacity] = useState<number>(SLOT_TOTAL_CAPACITY_DEFAULT)
+
+  const [instructor, setInstructor] = useState(instructorSelectItemEmpty[0].value)
+
+  const [location, setLocation] = useState(locationSelectItemEmpty[0].value)
+  const [startTime, setStartTime] = useState<Date | undefined>(new Date())
+
+  // const [content, setContent] = useState((actionState.payload?.get("content") as string) ?? "")
+
+  const handleNumberOfSlotsChange = (numOfSlots: number) => {
+    setNumberOfSlots(numOfSlots)
+    setToDate(add(fromDate, { days: numOfSlots - 1 }))
+  }
+
+  const handleFromDateChange = (date: Date | undefined) => {
+    if (date) {
+      setFromDate(date)
+      setToDate(add(date, { days: numberOfSlots - 1 }))
+    }
+  }
+
+  const handleToDateChange = (date: Date | undefined) => {
+    if (date) {
+      setToDate(date)
+      setFromDate(add(date, { days: -(numberOfSlots - 1) }))
+    }
+  }
+
+  const handleSuccess = (actionState: ActionState) => {
+    onCreateSlot?.(actionState.data as SlotWithMetadata)
+  }
+
+  return (
+    <Form action={action} actionState={actionState} onSuccess={handleSuccess}>
+      {/* numberOfSlots */}
+      <div className="grid grid-cols-2 gap-2">
+        <LabelMandatory className="md:text-sm gap-x-2" htmlFor="numberOfSlots">
+          {t("number-of-slots")}
+        </LabelMandatory>
+
+        <QuantityStepper
+          className="rounded-md w-23"
+          size="sm"
+          id="numberOfSlots"
+          name="numberOfSlots"
+          value={numberOfSlots}
+          onValueChange={handleNumberOfSlotsChange}
+        />
+        <FieldError actionState={actionState} name="numberOfSlots" />
+      </div>
+
+      <div className="grid grid-cols-2 gap-4">
+        {/* fromDate */}
+        <div className="space-y-2">
+          <LabelMandatory htmlFor="fromDate">{t("from-date")}</LabelMandatory>
+          <DateTimePicker
+            className="rounded-md"
+            id="fromDate"
+            name="fromDate"
+            locale={localeObj}
+            placeholder={new Date().toString()}
+            displayFormat={{ hour24: "PP", hour12: "PP" }}
+            granularity="day"
+            value={fromDate}
+            onChange={handleFromDateChange}
+          />
+          <FieldError actionState={actionState} name="fromDate" />
+        </div>
+
+        {/* toDate */}
+        <div className="space-y-2">
+          <LabelMandatory htmlFor="toDate">{t("to-date")}</LabelMandatory>
+          <DateTimePicker
+            className="rounded-md"
+            id="toDate"
+            name="toDate"
+            locale={localeObj}
+            placeholder={new Date().toString()}
+            displayFormat={{ hour24: "PP", hour12: "PP" }}
+            granularity="day"
+            value={toDate}
+            onChange={handleToDateChange}
+          />
+          <FieldError actionState={actionState} name="toDate" />
+        </div>
+      </div>
+
+      <Separator className="my-4" />
+
+      <div className="grid grid-cols-2 gap-4">
+        {/* startTime */}
+        <div>
+          <LabelMandatory htmlFor="startTime">{t("start-time")}</LabelMandatory>
+          <TimePicker id="startTime" name="startTime" granularity="minute" date={startTime} onChange={setStartTime} />
+          <FieldError actionState={actionState} name="startTime" />
+        </div>
+        <div>
+          {/* lengthInMinutes */}
+          <div className="space-y-4">
+            <div>
+              <LabelMandatory>{t("length-in-minutes")}</LabelMandatory>
+            </div>
+          </div>
+          <QuantityStepper
+            className="rounded-md w-23"
+            size="sm"
+            id="lengthInMinutes"
+            name="lengthInMinutes"
+            max={3600}
+            step={15}
+            value={lengthInMinutes}
+            onValueChange={setLengthInMinutes}
+          />
+          <FieldError actionState={actionState} name="lengthInMinutes" />
+        </div>
+      </div>
+
+      {/* totalCapacity */}
+      <div className="grid grid-cols-1 gap-2">
+        <LabelMandatory className="mt-2" htmlFor="totalCapacity">
+          {t("total-capacity")}
+        </LabelMandatory>
+
+        <QuantityStepper
+          className="rounded-md w-23"
+          size="sm"
+          id="totalCapacity"
+          name="totalCapacity"
+          value={totalCapacity}
+          onValueChange={setTotalCapacity}
+        />
+        <FieldError actionState={actionState} name="totalCapacity" />
+
+        {/* instructor */}
+        <Label htmlFor="instructor">{t("instructor")}</Label>
+        <SelectInput
+          id="instructor"
+          name="instructor"
+          value={instructor}
+          onValueChange={setInstructor}
+          items={instructorSelectItems}
+        />
+        <FieldError actionState={actionState} name="instructor" />
+
+        {/* location */}
+        <Label htmlFor="location">{t("location")}</Label>
+        <SelectInput
+          id="location"
+          name="location"
+          value={location}
+          onValueChange={setLocation}
+          items={locationSelectItems}
+        />
+        <FieldError actionState={actionState} name="location" />
+
+        {/* content */}
+        <Label htmlFor="content">{t("content")}</Label>
+        <Textarea
+          className="md:text-sm"
+          name="content"
+          placeholder={t("placeholder-content")}
+          rows={2}
+          // onChange={handleContent}
+          // value={content}
+          defaultValue={(actionState.payload?.get("content") as string) ?? ""}
+        />
+        <FieldError actionState={actionState} name="content" />
+      </div>
+      <SubmitButton label={t("create-slots")} />
+    </Form>
+  )
+}
+
+export { CreateDailySlotsForm }

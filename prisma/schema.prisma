@@ -1,0 +1,255 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client"
+  output = "./generated/prisma"
+}
+
+
+
+model Organization {
+  id           String @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  name String
+  memberships Membership[]
+  courses Course[]
+  bookings Booking[]
+  invitations Invitation[]
+  credentials Credential[]
+  instructors Instructor[]
+  locations Location[]
+}
+
+model Credential {
+  id      String    @id @default(cuid())
+  createdAt DateTime  @default(now())
+  secretHash  String  @unique
+  name    String
+  lastUsed    DateTime?
+  organization  Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId  String
+}
+
+model Instructor {
+  id      String    @id @default(cuid())
+  createdAt DateTime  @default(now())
+  nickName    String
+  longName    String
+  organization  Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId  String
+  slots  Slot[]
+}
+
+model Invitation {
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tokenHash String    @unique
+  email String 
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId  String
+  invitedByUser User? @relation(fields: [invitedByUserId], references: [id], onDelete: SetNull)
+  invitedByUserId String?
+  status InvitationStatus @default(PENDING)
+
+
+  @@index([organizationId])
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  ACCEPTED_WITHOUT_ACCOUNT
+  DECLINED
+}
+
+model Location {
+  id      String    @id @default(cuid())
+  createdAt DateTime  @default(now())
+  shortName    String
+  address    String
+  room String
+  organization  Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId  String
+  slots  Slot[]
+}
+
+model Membership {
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  joinedAt DateTime @default(now())
+  isActive Boolean
+  isBlocked Boolean @default(false)
+  roleSet RoleSet? 
+
+
+  @@id(name: "membershipId", [organizationId, userId])
+  @@index([organizationId])
+  @@index([userId])
+}
+
+model RoleSet {
+  id        String       @id @default(cuid())
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  adminRole Boolean     @default(false)
+  plannerRole Boolean     @default(false)
+  instructorRole Boolean     @default(false)
+  memberRole Boolean     @default(true)
+  membership Membership  @relation(fields: [membershipOrganizationId, membershipUserId], references: [organizationId, userId], onDelete: Cascade )
+  membershipOrganizationId String
+  membershipUserId String
+
+  @@unique([membershipOrganizationId, membershipUserId])
+}
+
+enum MembershipRole {
+  MEMBER
+  ADMIN
+  INSTRUCTOR
+  PLANNER
+}
+
+model User {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  email        String    @unique
+  emailVerified Boolean @default(false)
+  passwordHash String
+  sessions     Session[]
+  emailVerificationTokens EmailVerificationToken[]
+  passwordResetTokens PasswordResetToken[]
+  memberships Membership[]
+  courses      Course[]
+  slots     Slot[]
+  bookings  Booking[]
+  invitesByUser Invitation[]
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  userId    String
+  user      User     @relation(references: [id], fields: [userId], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model EmailVerificationToken {
+  id String @id @default(cuid())
+  code String
+  expiresAt DateTime
+  email String
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  tokenHash String @id
+  expiresAt DateTime
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Course {
+  id        String       @id @default(cuid())
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  title     String
+  content   String       @db.VarChar(1024)
+  description String? @db.VarChar(2048)
+  status    CourseStatus @default(ACTIVE)
+  user  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  organization  Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId String
+  slots  Slot[]
+  attachments Attachment[]
+  referencedCourses Course[] @relation("CourseReferences")
+  referencingCourses Course[] @relation("CourseReferences")
+
+  @@index([userId])
+  @@index([organizationId])
+}
+
+model Attachment {
+  id        String @id @default(cuid())
+  name      String
+  course    Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  courseId  String
+
+  @@index([courseId])
+}
+
+model Slot {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  status    SlotStatus @default(ACTIVE)
+  occurDate DateTime?
+  endDate   DateTime?
+  lengthInMinutes Int?
+  totalCapacity Int?
+  totalBooked   Int?
+  content   String   @db.VarChar(1024)
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  instructorId String?
+  instructor      Instructor? @relation(fields: [instructorId], references: [id], onDelete: SetNull)
+  locationId    String?
+  location      Location?    @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  bookings  Booking[]
+
+  @@index([courseId])
+  @@index([userId])
+}
+
+model Booking {
+  id              String   @id @default(cuid())
+  createdAt       DateTime @default(now())
+  organizationId  String
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  
+  userId          String?
+  user            User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  legalNoticeAccepted   Boolean @default(false)
+  slotId          String?
+  slot            Slot?  @relation(fields: [slotId], references: [id], onDelete: SetNull)
+  status          BookingStatus @default(BOOKED)
+  cancelReason   String?   @db.VarChar(1024)
+  cancelledAt     DateTime?
+}
+
+enum CourseStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum SlotStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum BookingStatus {
+  BOOKED
+  CANCELLED
+  CANCELLED_BY_STUDIO
+}
+

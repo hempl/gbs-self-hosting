@@ -1,0 +1,53 @@
+# dependencies
+node_modules
+.history
+.idea
+
+# next.js
+.next
+.env*.local
+.env*.test
+.env*.development
+.env
+# testing
+/coverage
+
+# debug
+npm-debug.log*
+
+# misc
+.DS_Store
+.idea
+.vscode
+*.pem
+
+# Postman
+/src/app/api/postman*/*
+
+# Cypress
+tests/e2e-tests/output/*
+tests/e2e-tests/example.json
+tests/e2e-tests/fixtures/*
+
+# reports
+reports
+/.log/
+
+# env files (can opt-in for committing if needed)
+.env*.local
+.env
+
+# vercel
+.vercel
+
+# http
+http.*
+*.http
+
+
+#build
+tsconfig.tsbuildinfo
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

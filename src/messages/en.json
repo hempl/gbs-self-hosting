@@ -1,0 +1,844 @@
+{
+  "AccountDropdown": {
+    "my-account": "MyAccount",
+    "password": "Password",
+    "profile": "Profile",
+    "log-out": "Log Out"
+  },
+  "AccountTabs": {
+    "Password": "Password",
+    "Profile": "Profile"
+  },
+  "acceptInvitation": {
+    "ERROR-Revoked-or-invalid-verification-token": "Revoked-or-invalid-verification-token",
+    "MESSAGE-Invitation-accepted": "Invitation accepted"
+  },
+  "BookCoursesPage": {
+    "something-went-wrong": "Something went wrong!",
+    "title": "Book Your Courses",
+    "description": "All course dates you can book"
+  },
+  "BookSlotPage": {
+    "something-went-wrong": "Something went wrong!",
+    "title": "Book Slot",
+    "description": "Here you can complete your booking",
+    "card-book-slot-title": "Book slot",
+    "card-book-slot-description": "Complete your booking:",
+    "ERROR-Not-authorized": "Not authorized"
+  },
+  "BookingCreateButton": {
+    "create-booking": "Book now!",
+    "title": "Book",
+    "description": "Book your course slot!",
+    "legal-notice-text": "I will not hold the yoga teachers or the yoga school liable in connection with the yoga classes at Ganeshyoga, that I attend.",
+    "legal-notice-accepted": "Legal disclaimer",
+    "create": "Create",
+    "cancel": "Cancel"
+  },
+  "BookingCreateForm": {
+    "legal-notice-text": "I will not hold the yoga teachers or the yoga school liable in connection with the yoga classes at Ganeshyoga, that I attend.",
+    "legal-notice-accepted": "Legal disclaimer",
+    "book": "Book"
+  },
+  "BookingDateFilter": {
+    "from-date": "Slot(s) from:",
+    "to-date": "until:"
+  },
+  "BookingItem": {
+    "occur-date": "Date:",
+    "booked-by": "booked-by",
+    "booked-on": "booked on:",
+    "hint": "Hint:",
+    "cancel": "Cancel",
+    "cancelled-on": "Cancelled on:",
+    "cancel-reason": "Cancel Reason"
+  },
+  "BookingList": {
+    "no-bookings-found": "No bookings found!"
+  },
+  "BookingsPage": {
+    "something-went-wrong": "Something went wrong!",
+    "title": "All Bookings",
+    "description": "All bookings of your Yoga Studio."
+  },
+  "CourseInfoPage": {
+    "something-went-wrong": "Something went wrong!",
+    "title": "Course Info",
+    "description": "Here you see detailed course information.",
+    "slots": "Home"
+  },
+  "CourseItem": {
+    "title": "Title",
+    "content": "Description (short)",
+    "description": "Description (long)",
+    "go-to-slot-generator": "Go to slot generator",
+    "active": "active",
+    "archived": "archived"
+  },
+  "CourseEditPage": {
+    "breadcrumps-courses": "Courses",
+    "breadcrumps-edit": "Edit",
+    "title": "Edit Course",
+    "description": "Edit an existing course"
+  },
+  "CourseList": {
+    "PLACEHOLDER-Search-courses": "Search course title ...",
+    "newest": "Soon",
+    "oldest": "Later"
+  },
+  "CourseSlotItem": {
+    "hint": "Hint:",
+    "instructor": "Instructor:",
+    "location": "Where?:",
+    "total-booked": "#bookings"
+  },
+  "CourseUpsertForm": {
+    "label-title": "Titel",
+    "label-content": "Content",
+    "label-description": "Description",
+    "label-course-status": "Course Status",
+    "active": "active",
+    "archived": "archived",
+    "placeholder-description": "You can use Markdown directives to format your text.",
+    "submit-edit": "Edit",
+    "submit-create": "Create"
+  },
+  "CourseWeekdaySelect": {
+    "No-items-found": "No items found",
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday"
+  },
+  "createBooking": {
+    "is-required": "Is required",
+    "MESSAGE-You-have-to-accept-legal-terms": "Please accept legal terms",
+    "ERROR-Not-authorized": "Not authorized",
+    "ERROR-Slot-archived": "This slot is already archived.",
+    "ERROR-User-is-already-booked": "You have already booked this slot.",
+    "ERROR-Slot-is-already-full": "This slot is already full.",
+    "SUCCESS-Booking-data-created": "Booking data created"
+  },
+  "createDailySlots": {
+    "SUCCESS-Slots-created": "Slots created",
+    "MESSAGE-optional-hint": "Optional"
+  },
+  "CreateDailySlotsForm": {
+    "content": "Hint (optional)",
+    "placeholder-content": "Give an optional hint for this slot ...",
+    "placeholder-location": "Select a location ...",
+    "placeholder-instructor": "Select an instructor ...",
+    "number-of-slots": "How many slots?",
+    "from-date": "From",
+    "to-date": "To",
+    "start-time": "Start",
+    "length-in-minutes": "Duration",
+    "total-capacity": "Max. Bookings",
+    "instructor": "Instructor",
+    "location": "Location",
+    "create-slots": "Create Slots"
+  },
+  "createInstructor": {
+    "is-required": "Is required",
+    "SUCCESS-Instructor-data-created": "Instructor data created"
+  },
+  "createInvitation": {
+    "ERROR-User-is-already-a-member-of-this-organization": "User is already a member of this organization",
+    "ERROR-organization-not-found": "Organization not found",
+    "SUCCESS-User-invited-to-organization": "User invited to organization"
+  },
+  "createLocation": {
+    "is-required": "Is required",
+    "SUCCESS-Location-data-created": "Location data created"
+  },
+  "createWeeklySlots": {
+    "SUCCESS-Slots-created": "Slots created",
+    "MESSAGE-optional-hint": "Optional",
+    "ERROR-NumberOfSlots-invalid": "ERROR invalid number of slots"
+  },
+  "CreateWeeklySlotsForm": {
+    "content": "Hint (optional)",
+    "placeholder-content": "Give an optional hint for this slot ...",
+    "placeholder-location": "Select a location ...",
+    "placeholder-instructor": "Select an instructor ...",
+    "number-of-slots": "How many slots?",
+    "from-date": "From",
+    "to-date": "To",
+    "start-time": "Start",
+    "length-in-minutes": "Duration",
+    "total-capacity": "Max. Bookings",
+    "instructor": "Instructor",
+    "location": "Location",
+    "create-slots": "Create Slots",
+    "weekday": "Weekday",
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday"
+  },
+  "CredentialCreateButton": {
+    "create-credential": "Create",
+    "title": "Create Credential",
+    "description": "Create new credential (API secret/key)",
+    "name": "Organisation Name",
+    "create": "Create",
+    "cancel": "Cancel"
+  },
+  "CredentialsPage": {
+    "title": "Credentials",
+    "description": "Manage your studio's API secrets",
+    "ERROR-organization-not-found": "Organization not found"
+  },
+  "CredentialsEditPage": {
+    "title": "Credentials",
+    "description": "Manage your studio's API secrets",
+    "ERROR-organization-not-found": "Organization not found"
+  },
+  "CredentialList": {
+    "name": "Name",
+    "created-at": "Created At",
+    "last-used": "Last Used",
+    "MESSAGE-no-credentials-for-this-organization": "No credentials for this organization"
+  },
+  "deleteAndCancelSlot": {
+    "MESSAGE-reason-necessary": "Reason is necessary.",
+    "ERROR-Not-authorized": "Not authorized",
+    "SUCCESS-Slot-already-archieved": "Slot already archived",
+    "MESSAGE-Slot-archived-bookings-cancelled": "Slot archived, bookings cancelled."
+  },
+  "deleteCourse": {
+    "ERROR-Not-authorized": "Not authorized",
+    "ERROR-Course-has-active-slots": "Course has active slots and cannot be archivied",
+    "MESSAGE-Course-archived": "Course archivied",
+    "MESSAGE-Course-deleted": "Course deleted"
+  },
+  "deleteInstructor": {
+    "ERROR-Not-authorized": "Not authorized",
+    "MESSAGE-Instructor-deleted": "Instructor data deleted"
+  },
+  "deleteMembership": {
+    "ERROR-You-cannot-delete-the-last-membership": "You cannot delete the last membership of an organization",
+    "ERROR-Membership-not-found": "Membership not found",
+    "ERROR-You-cannot-delete-the-last-admin": "You cannot delete the last admin of an organization",
+    "ERROR-You-can-only-delete-memberships-as-an-admin": "You can only delete memberships as an admin",
+    "SUCCESS-Membership-deleted": "Membership deleted",
+    "SUCCESS-You-have-left-the-organization": "You have left the organization"
+  },
+  "deleteOrganization": {
+    "ERROR-Not-a-member-of-this-organization": "Not a member of this organization",
+    "SUCCESS-organisation-deleted": "Organization deleted"
+  },
+  "deleteSlot": {
+    "ERROR-Not-authorized": "Not authorized",
+    "MESSAGE-Slot-deleted": "Slot deleted",
+    "MESSAGE-Slot-archived": "Slot archived",
+    "ERROR-Slot-has-actual-bookings": "Cannot delete/archive, there are actual bookings!"
+  },
+  "EmailBookerNotifyText": {
+    "welcome-text": "Welcome {username}",
+    "you-get-this-email-because-there-was": "You get this email, because there was an update on the following Ganeshyoga slot that you have booked.",
+    "start": "Beginn",
+    "end": "Ende",
+    "attention-times-have-changed": "Attention! Times have changed",
+    "all-information-on-slot": "All information on your booked slot you will find here. You can cancel your booking there too, if you don't agree with the change(s).",
+    "attention-slot-was-cancelled": "Attention! This slot was cancelled by studio",
+    "former": "former",
+    "we-regret-that-we-had-to-cancel-this-slot-from-studio-side": "We regret, that we had to cancel this slot from studio-side for the following reason and apologize for any inconvenience on your side!",
+    "all-information-on-your-actual-bookings": "All information on your actual bookings, you will find in the 'myBookings section' of GBS (Ganeshyoga Booking System)",
+    "go-to-my-bookings": "Go to myBookings section!"
+  },
+  "EmailInvitationPage": {
+    "title": "Invitation to Organization",
+    "description": "Accept the invitation to join the organization"
+  },
+  "EmailPasswordResetText": {
+    "greeting": "Hello",
+    "you-have-requested-to-reset": "you have requested to reset your password. Click the button below to reset your password.",
+    "reset-password": "Reset Password"
+  },
+  "EmailWelcomeText": {
+    "welcome-text": "Welcome {username}",
+    "you-have-successfully-verified": "You are successfully registered with account <b>{email}</b> and <b>{organization}</b>.",
+    "if-you-are-interested-in-yogateacher-training": "If you are mainly interested in <b>Yoga Teacher Training</b>, please use the following link:",
+    "book-events": "Yogateacher Training!",
+    "the-whole-program-menu-item": "The whole schedule of <b>{organization}</b> courses and events you can find and book here:",
+    "after-successful-booking-mybooking-menu-item": "After having booked a course, event or Yoga teacher training you'll find your booking information here:",
+    "we-hope-to-see-you": "We hope to see you soon!"
+  },
+  "emailVerification": {
+    "ERROR-Invalid-or-expired-code": "Invalid or expired code"
+  },
+  "EmailVerificationForm": {
+    "verify-email": "Verify Email"
+  },
+  "EmailVerificationPage": {
+    "title": "Verify Email",
+    "description": "Please verify your email to continue. If the link in your verification email did not work, try again and fill in the verification code."
+  },
+  "emailVerificationResend": {
+    "ERROR-Failed-to-send-verification-email": "Failed to send verification email",
+    "SUCCESS-Verification-email-has-been-sent": "Verification email has been sent"
+  },
+  "EmailVerificationResendForm": {
+    "resend-code": "Resend Code"
+  },
+  "EmailVerificationText": {
+    "greeting": "Hello",
+    "code-text": "please verify your email address by using the following code: ",
+    "verification-link-text": "or try the following direct link: ",
+    "verify-your-account-email": "Verify your account email"
+  },
+  "Error": {
+    "something-went-wrong": "Something went wrong!"
+  },
+  "fromBookedToCancelledState": {
+    "ERROR-Not-authorized": "Not authorized",
+    "ERROR-you-cannot-cancel-slot-in-the-past": "You cannot cancel a slot in the past.",
+    "SUCCESS-Booking-data-updated": "Booking data successfully updated."
+  },
+  "GenerateSlotsDailyPage": {
+    "title": "Create a series of daily slots",
+    "courses": "Courses",
+    "description": "Here you can create a series of daily slots for your course",
+    "description_2": "Create a number of slots for every day of a specified time period.",
+    "create-slots": "Create Slots",
+    "something-went-wrong": "Something went wrong!"
+  },
+  "GenerateSlotsExamplePage": {
+    "title": "Create a series of daily slots",
+    "courses": "Courses",
+    "description": "Here you can create a series of daily slots for your course",
+    "description_2": "Create a number of slots for every day of a specified time period.",
+    "create-slots": "Create Slots",
+    "something-went-wrong": "Something went wrong!"
+  },
+  "GenerateSlotsSinglePage": {
+    "title": "Create a single slot/event",
+    "courses": "Courses",
+    "description": "Create a single slot/event.",
+    "create-slot": "Create Event",
+    "something-went-wrong": "Something went wrong!"
+  },
+  "GenerateSlotsWeeklyPage": {
+    "title": "Create a series of weekly slots",
+    "courses": "Courses",
+    "description": "Here you can create a series of weekly slots for a specified weekday",
+    "description_2": "Create a number of slots for a specified weekday within a period of time.",
+    "create-slots": "Create Slots",
+    "something-went-wrong": "Something went wrong!"
+  },
+  "GenerateSlotsTabs": {
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "single": "Event"
+  },
+  "GoaPage": {
+    "something-went-wrong": "Something went wrong!",
+    "title": "GOA: Book Your Courses",
+    "description": "GOA: All course dates you can book"
+  },
+  "Header": {
+    "register": "Register",
+    "log-in": "Log In"
+  },
+  "HomePage": {
+    "title": "All Courses, Yoga Teacher Trainings and Special Events",
+    "description": "Here you'll find our weekly courses, teacher trainings and Special Events with dates."
+  },
+  "InstructorCreateButton": {
+    "create-instructor": "Create",
+    "title": "Create Instructor Data",
+    "description": "Create new name data for an instructor",
+    "nick-name": "Nickname",
+    "long-name": "Name",
+    "create": "Create",
+    "cancel": "Cancel"
+  },
+  "InstructorsPage": {
+    "title": "Instructors",
+    "description": "Manage your studio's API secrets",
+    "ERROR-organization-not-found": "Organization not found"
+  },
+  "InstructorsEditPage": {
+    "title": "Instructors",
+    "description": "Manage your studio's API secrets",
+    "ERROR-organization-not-found": "Organization not found"
+  },
+  "InstructorList": {
+    "nick-name": "Nickname",
+    "long-name": "Name",
+    "created-at": "Created At",
+    "MESSAGE-no-instructors-for-this-organization": "No instructors for this organization"
+  },
+  "InstructorEditForm": {
+    "nick-name": "Nickname",
+    "long-name": "First and last name",
+    "edit": "Edit"
+  },
+  "InstructorEditPage": {
+    "title": "Instructor",
+    "description": "Edit instructor's properties",
+    "card-title": "Edit Instructor",
+    "card-description": "Edit instructor",
+    "ERROR-instructor-not-found": "Instructor not found"
+  },
+  "InvitationsPage": {
+    "title": "Invitations",
+    "description": "Manages your studio's invitations"
+  },
+  "LocaleLayout": {
+    "title": "GaneshYoga Booking System (GBS)",
+    "description": "Freeware booking system for small Yoga studios"
+  },
+  "LocaleSwitcher": {
+    "label": "Change language",
+    "locale": "{locale, select, de {DE} en {EN} other {Unknown}}"
+  },
+  "LocationCreateButton": {
+    "create-location": "Create",
+    "title": "Create Location Data",
+    "description": "Create new location data",
+    "short-name": "Shortname",
+    "address": "Address",
+    "room": "Room",
+    "create": "Create",
+    "cancel": "Cancel"
+  },
+  "LocationEditForm": {
+    "short-name": "Shortname",
+    "address": "Address",
+    "room": "Room",
+    "edit": "Edit"
+  },
+  "LocationEditPage": {
+    "title": "Location",
+    "description": "Edit location's properties",
+    "card-title": "Edit location",
+    "card-description": "Edit location",
+    "ERROR-location-not-found": "Location not found"
+  },
+  "LocationList": {
+    "shortName": "Nickname",
+    "address": "Address",
+    "room": "Room",
+    "created-at": "Created At",
+    "MESSAGE-no-locations-for-this-organization": "No locations for this organization"
+  },
+  "LocationsPage": {
+    "title": "Locations",
+    "description": "Manage your locations",
+    "ERROR-organization-not-found": "Organization not found"
+  },
+  "MainMenuDropdown": {
+    "home": "Home",
+    "book-courses": "Book Courses",
+    "plan-courses": "Plan Courses",
+    "account": "My Account",
+    "organization": "Yoga Studio",
+    "my-account": "MyAccount",
+    "password": "Password",
+    "profile": "Profile",
+    "log-out": "Log Out"
+  },
+  "Manifest": {
+    "Ganeshyoga Booking System (GBS)": "Ganeshyoga Booking System (GBS)"
+  },
+  "MembershipList": {
+    "user-name": "Username",
+    "email": "Email",
+    "joined-at": "Joined At",
+    "verified-email": "Verified Email",
+    "is-blocked": "Is Blocked?",
+    "roles": "Role(s)"
+  },
+  "MembershipRoleMenu": {
+    "MESSAGE-Updating-roles": "Updating roles...",
+    "Admin": "Admin",
+    "Instructor": "Instructor",
+    "Planner": "Planner",
+    "Member": "Member"
+  },
+  "MembershipsPage": {
+    "title": "Memberships",
+    "description": "Manage members in your studio",
+    "ERROR-organization-not-found": "Organization not found"
+  },
+  "MyBookingCancelForm": {
+    "cancel-reason": "Cancel Reason",
+    "cancel-reason-description": "You can leave a comment here.",
+    "cancel": "Cancel"
+  },
+  "MyBookingCancelPage": {
+    "my-bookings": "My Bookings",
+    "title": "Cancel Your Booking",
+    "description": "Are you sure?",
+    "cancel": "Cancel",
+    "something-went-wrong": "Something went wrong!"
+  },
+  "MyBookingItem": {
+    "occur-date": "Date:",
+    "booked-by": "Booked by",
+    "booked-on": "Booked on:",
+    "cancel": "Cancel",
+    "cancelled-on": "Cancelled on:",
+    "cancel-reason": "Cancel Reason"
+  },
+  "MyBookingPage": {
+    "title": "My Actual Bookings",
+    "description": "All the future course dates you have booked already.",
+    "something-went-wrong": "Something went wrong!"
+  },
+  "OrganizationList": {
+    "name": "Name",
+    "joined-at": "Joined At",
+    "members": "Members",
+    "my-roles": "My Role(s)"
+  },
+  "OrganizationEditPage": {
+    "title": "Organization",
+    "description": "Edit organization's properties",
+    "card-title": "Edit Organization",
+    "card-description": "Edit organization (only admin)",
+    "ERROR-organization-not-found": "Organization not found"
+  },
+  "OrganizationEditForm": {
+    "edit": "Edit"
+  },
+  "OrganizationPage": {
+    "title": "Yoga Studios",
+    "description": "All our favorite Yoga-Studios",
+    "create-organization": "Create Organization"
+  },
+  "OrganizationTabs": {
+    "memberships": "Memberships",
+    "credentials": "Credentials",
+    "instructors": "Instructors",
+    "invitations": "Invitations",
+    "locations": "Locations"
+  },
+  "Pagination": {
+    "next": "Next",
+    "previous": "Prev"
+  },
+  "passwordChange": {
+    "MESSAGE-Is-required": "Is required",
+    "ERROR-Incorrect-password": "Incorrect password",
+    "SUCCESS-Check-your-email-for-a-reset-link": "Check your email for a reset link"
+  },
+  "PasswordChangeForm": {
+    "placeholder": "Password",
+    "send-email": "Send Email"
+  },
+  "passwordForgot": {
+    "MESSAGE-Password-length-at-least-6-characters": "Password length at least 6 characters",
+    "MESSAGE-Invalid-email": "Invalid email",
+    "ERROR-Incorrect-email": "Incorrect email",
+    "SUCCESS-Check-your-email-for-a-reset-link": "Check your email for a reset link"
+  },
+  "PasswordForgotForm": {
+    "placeholder-email": "Email",
+    "send-email": "Send Email"
+  },
+  "PasswordForgotPage": {
+    "title": "Forgot Password",
+    "description": "Enter your email address to reset your password"
+  },
+  "PasswordPage": {
+    "title": "Password",
+    "description": "Keep your account secure",
+    "change-password": "Change Password",
+    "description_2": "Enter your current password"
+  },
+  "passwordReset": {
+    "MESSAGE-Password-length-at-least-6-characters": "Password length at least 6 characters",
+    "MESSAGE-Passwords-do-not-match": "Passwords do not match",
+    "ERROR-Expired-or-invalid-verification-token": "Expired or invalid verification token",
+    "SUCCESS-Successfully-reset-password": "Successfully reset password"
+  },
+  "PasswordResetForm": {
+    "placeholder-password": "Password",
+    "placeholder-confirm-password": "Confirm Password",
+    "reset-password": "Reset Password"
+  },
+  "PasswordResetPage": {
+    "title": "New Password",
+    "description": "Enter a new password for your account"
+  },
+  "PlanCoursePage": {
+    "something-went-wrong": "Something went wrong!",
+    "title": "Plan Course",
+    "description": "Here you can edit your course",
+    "courses": "Courses"
+  },
+  "PlanCoursesPage": {
+    "something-went-wrong": "Something went wrong!",
+    "title": "Plan Courses",
+    "description": "Here you can create, update and publish courses",
+    "card-create-course-title": "Create Course",
+    "card-create-course-description": "A new course will be created"
+  },
+  "ProfileEditForm": {
+    "username": "Username",
+    "edit": "Update"
+  },
+  "ProfileEditPage": {
+    "title": "Edit Profile",
+    "description": "Manage your profile",
+    "card-title": "Your Profile Data",
+    "card-description": "Edit your user data",
+    "ERROR-user-not-found": "User not found"
+  },
+  "ProfilePage": {
+    "title": "Profile",
+    "description": "All your profile information"
+  },
+  "sendBookerNotifyEmail": {
+    "slot-update-information-from-ganeshyoga-booking-system": "Slot update information from Ganeshyoga Booking System (GBS)"
+  },
+  "sendEmailVerification": {
+    "subject": "Verifification of your email address for Ganeshyoga Booking System (GBS)"
+  },
+  "Sidebar": {
+    "home": "Home",
+    "book-courses": "Book Courses",
+    "my-bookings": "My Bookings",
+    "account": "My Account",
+    "plan-courses": "Plan Courses",
+    "update-schedule": "Update Schedule",
+    "organization": "Yoga Studio"
+  },
+  "signIn": {
+    "MESSAGE-Is-required": "Is required",
+    "MESSAGE-Password-length-at-least-6-characters": "Password length at least 6 characters",
+    "MESSAGE-Invalid-email": "Invalid email",
+    "ERROR-Incorrect-email-or-password": "Incorrect email or password",
+    "ERROR-Your-membership-is-blocked": "Your membership is blocked"
+  },
+  "SignInForm": {
+    "email-placeholder": "Email",
+    "password-placeholder": "Password",
+    "log-in": "Log In"
+  },
+  "SignInPage": {
+    "title": "Log In",
+    "description": "Log in to your account",
+    "no-account-yet": "No account yet?",
+    "forgot-password": "Forgot Password?"
+  },
+  "signUp": {
+    "MESSAGE-Is-required": "Is required",
+    "MESSAGE-Password-length-at-least-6-characters": "Password length at least 6 characters",
+    "MESSAGE-Username-cannot-contain-spaces": "Username cannot contain spaces",
+    "ERROR-Either-email-or-username-is-already-in-use": "Either email or username is already in use"
+  },
+  "SignUpForm": {
+    "name-placeholder": "Username",
+    "email-placeholder": "Email",
+    "password-placeholder": "Password",
+    "register": "Register"
+  },
+  "SignUpPage": {
+    "title": "Register",
+    "description": "Create an account to get started",
+    "have-an-account": "Have an account? Log In now!"
+  },
+  "SlotDateFilter": {
+    "from-date": "Slot(s) from:",
+    "to-date": "until:"
+  },
+  "SlotEditPage": {
+    "breadcrump-courses": "Courses",
+    "breadcrump-slot-edit": "Edit",
+    "title": "Edit Slot",
+    "description": "Edit an existing slot",
+    "sorry-no-slot-editing-possible-because-of-actual-bookings": "Sorry, but editing isn't possible on this page, because of actual bookings. Try on 'Update Schedule Page'.",
+    "go-to-update-schedule-page": "Try on 'Update Schedule Page'"
+  },
+  "SlotEventFilterCheckbox": {
+    "filter-events": "Yogateacher Courses",
+    "filter-events-text": "Show Yogateacher Courses and Events only"
+  },
+  "SlotItem": {
+    "length-in-minutes": "Duration:",
+    "end-date": " End Date:",
+    "hint": "Hint:",
+    "instructor": "Instructor:",
+    "location": "Where?:",
+    "total-booked": "#bookings:",
+    "total-capacity": "max. bookings:",
+    "utilization": "Utilization:"
+  },
+  "InputCombobox": {
+    "No-items-found": "No instructors found"
+  },
+  "SlotDeleteAndCancelForm": {
+    "cancel-reason": "Cancel Reason",
+    "cancel-reason-description": "You need to leave a comment here.",
+    "message-to-bookers": "Inform bookers?",
+    "message-to-bookers-text": "You can inform bookers about changes by email?",
+    "cancel-and-delete": "Cancel"
+  },
+  "SlotDeleteAndCancelPage": {
+    "breadcrump-update-schedule": "Update Schedule",
+    "breadcrump-slot-delete-and-cancel": "Cancel bookings, delete slot",
+    "title": "Cancel Bookings and Delete Slot",
+    "description": "Delete this slot. All active bookings are cancelled by studio!",
+    "no-bookings-found": "No bookings found!"
+  },
+  "SlotGenerateForCourseForm": {
+    "weekday": "Weekday"
+  },
+  "SlotLengthInMinutes": {
+    "day": "Day",
+    "days": "Days"
+  },
+  "SlotList": {
+    "PLACEHOLDER-Search-slots": "Search slots ...",
+    "newest": "Newest",
+    "oldest": "Oldest"
+  },
+  "SlotListWithFilter": {
+    "all-organizations": "All Yoga-Studios",
+    "all-courses": "All courses",
+    "no-slots-found": "No slots found"
+  },
+  "SlotTable": {
+    "occur-date": "Date",
+    "length-in-minutes": "Duration",
+    "utilization": "Utilization",
+    "no-slots-found": "No slots found"
+  },
+  "SlotUpdatePage": {
+    "breadcrump-update-schedule": "Update Schedule",
+    "breadcrump-slot-update": "Update slot / bookings",
+    "title": "Update Slot and its Bookings",
+    "description": "Update this slot and manage the consequences on its bookings.",
+    "no-bookings-found": "No bookings found!"
+  },
+  "SlotUpdateForm": {
+    "content": "Hint (optional)",
+    "placeholder-content": "Give an optional hint for this slot ...",
+    "placeholder-location": "Select a location ...",
+    "placeholder-instructor": "Select an instructor ...",
+    "length-in-minutes": "Duration",
+    "occur-date": "Occur Date",
+    "start-time": "Starttime",
+    "end-date": "End Date",
+    "end-time": "End Time",
+    "total-capacity": "Max. Cap.:",
+    "instructor": "Instructor",
+    "location": "Location",
+    "message-to-bookers": "Inform bookers?",
+    "message-to-bookers-text": "You can inform bookers about changes by email?",
+    "update": "Edit"
+  },
+  "SlotUpsertForm": {
+    "content": "Hint (optional)",
+    "placeholder-content": "Give an optional hint for this slot ...",
+    "placeholder-location": "Select a location ...",
+    "placeholder-instructor": "Select an instructor ...",
+    "length-in-minutes": "Duration",
+    "occur-date": "Occur Date",
+    "start-time": "Starttime",
+    "end-date": "End Date",
+    "end-time": "End Time",
+    "total-capacity": "Max. Cap.",
+    "instructor": "Instructor",
+    "location": "Location",
+    "slot": "Slot",
+    "edit": "Edit"
+  },
+  "Slots": {
+    "title": "Create Slot",
+    "description": "A new slot will be created"
+  },
+  "switchOrganization": {
+    "ERROR-Not-a-member-of-this-organization": "Not a member of this organization",
+    "SUCCESS-Active-organization-has-been-switched": "Active organization has been switched"
+  },
+  "toggleIsBlocked": {
+    "ERROR-You-cannot-block-the-last-membership": "You cannot block the last membership of an organization",
+    "ERROR-Membership-not-found": "Membership not found",
+    "ERROR-You-cannot-block-the-last-admin": "You cannot block the last admin of an organization",
+    "ERROR-You-can-toggle-blocking-of-memberships-as-an-admin": "You can only toggle blocking of memberships as an admin",
+    "ERROR-You-cannot-block-your-own-membership": "You cannot block your own membership",
+    "SUCCESS-Membership-blocking-updated": "Membership blocking updated"
+  },
+  "updateCourseStatus": {
+    "ERROR-Not-authorized": "Not authorized",
+    "SUCCESS-Status-updated": "Status updated"
+  },
+  "updateMembershipRoles": {
+    "ERROR-Membership-not-found": "Membership not found",
+    "ERROR-You-cannot-remove-the-last-admin-role": "You cannot remove the last admin role of an organization",
+    "SUCCESS-The-role-has-been-updated": "The role has been updated"
+  },
+  "updateInstructor": {
+    "is-required": "Is required",
+    "instructor-updated": "Instructor updated"
+  },
+  "updateLocation": {
+    "is-required": "Is required",
+    "location-updated": "Location updated"
+  },
+  "updateProfile": {
+    "ERROR-Not-authorized": "Not authorized",
+    "MESSAGE-Is-required": "Is required",
+    "profile-updated": "Profile updated"
+  },
+  "UpdateProgramPage": {
+    "something-went-wrong": "Something went wrong!",
+    "title": "Update Your Studio's Course Schedule",
+    "description": "Here you can update course slots of your studio and manage the consequences on existing bookings."
+  },
+  "updateSlot": {
+    "MESSAGE-minimal-duration-more-than-zero": "Minimal duration has to be greater than 0",
+    "MESSAGE-optional-hint": "Is optional",
+    "ERROR-Not-authorized": "Not authorized",
+    "MESSAGE-Slot-updated": "Slot updated"
+  },
+  "upsertCourse": {
+    "MESSAGE-Is-required": "Is required",
+    "ERROR-Not-authorized": "Not authorized",
+    "SUCCESS-Course-created": "Course created",
+    "MESSAGE-Course-updated": "Course updated"
+  },
+  "upsertSlot": {
+    "MESSAGE-optional-hint": "Is optional",
+    "MESSAGE-minimal-duration-more-than-zero": "More than 0 minutes",
+    "ERROR-Not-authorized": "Not authorized",
+    "SUCCESS-Slot-created": "Slot created",
+    "MESSAGE-Slot-updated": "Slot updated"
+  },
+  "useConfirmDialog": {
+    "title": "Are you absolutely sure?",
+    "description": "This action cannot be undone. Make sure you understand the consequences.",
+    "MESSAGE-Deleting": "Deleting ...",
+    "cancel": "Cancel",
+    "confirm": "Confirm"
+  },
+  "UtilizationMeter": {
+    "utilization": "Utilization:",
+    "no-bookings": "low",
+    "not-enough-bookings": "low",
+    "good-utilization": "good",
+    "nearly-full": "nearly full",
+    "full": "full",
+    "no-booking-info-available": "Info not available"
+  },
+  "WelcomeAfterRegistrationPage": {
+    "welcome-text": "Welcome {username}",
+    "you-have-successfully-verified": "You have verifified your email <b>{email}</b> and are now successfully registered at and logged-in to <b>{organization}</b>.",
+    "if-you-are-interested-in-yogateacher-training": "If you are mainly interested in <b>Yoga Teacher Training</b>, please use the following link:",
+    "book-events": "Yogateacher Training!",
+    "the-whole-program-menu-item": "The whole schedule of <b>{organization}</b> courses and events you can find and book here:",
+    "after-successful-booking-mybooking-menu-item": "After having booked a course, event or Yoga teacher training you'll find your booking information here:",
+    "we-hope-to-see-you": "We hope to see you soon!"
+  }
+}
