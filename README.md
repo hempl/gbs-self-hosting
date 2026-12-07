@@ -51,7 +51,7 @@ Next you have to setup your custom email domain.
 3. Please add these **DNS Records** (DKIM and SPF, DMARC optional) on your account of your domain provider, in my case **Cloudflare**, to send emails on your behalf in a secure way.
 4. After this go back to **Resend** and click the button `I've added the records`. Now Resend is polling the DNS records if they are set properly.
 
-# Rebuild Hetzner server from scratch
+# Rebuild VPS server from scratch
 
 ```
 sudo apt update
@@ -181,10 +181,14 @@ FROM_EMAIL_ADDRESS="no-reply@app.your-provided-domain.de"
 GBS_SINGLE_ORG="true"
 ```
 
+### Fill in your domain address to src/utils/url.ts
+
+<your-provided-domain>
+
 ### Install node_modules and prisma/generated
 
 ```
-apt install npm
+sudo apt install npm
 ### install nvm and follow instructions
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
 
@@ -209,7 +213,7 @@ npm run prisma-seed
 ```
 vi src/utils/url.ts
 
-your-provided-domain.com => your domain name
+https://your-provided-domain.com => your domain name
 
 ```
 
@@ -224,7 +228,7 @@ npm run build
 ```
 rm -rf standalone
 mv .next/standalone/ .
-rm server.js
+rm -f server.js
 mv standalone/server.js .
 ```
 
@@ -244,6 +248,165 @@ And the external interface (ganeshyoga-booking open area = your-provided-domain.
 
 # Implement PM2 - Daemon Process Manager
 
+see:
+1. https://www.digitalocean.com/community/tutorials/how-to-set-up-a-node-js-application-for-production-on-ubuntu-20-04
+1. https://www.digitalocean.com/community/tutorials/how-to-use-pm2-to-setup-a-node-js-production-environment-on-an-ubuntu-vps 
+
+Running a Node.js application with node app.js is perfectly acceptable for development. However, this approach is not sustainable for a production environment. If the application crashes, it will not restart on its own. If the server reboots, the application will remain offline until it is manually started. This creates significant reliability problems.
+
+To solve this, a process manager is necessary. PM2 is a production-grade process manager for Node.js applications that provides a simple and effective way to manage and daemonize applications. It keeps applications running indefinitely, reloads them during updates without downtime, and facilitates managing logs, clusters, and startup behavior.
+
+This article will provide a complete guide to installing PM2 on an Ubuntu server, managing a Node.js application, and using its features to build a production-ready setup. We will cover installation, basic commands, security hardening, deployment automation, and advanced monitoring.
+
+Key Takeaways:
+
+- PM2 provides automatic crash recovery, startup script generation, and process monitoring to keep applications reliably online.
+- PM2’s cluster mode (pm2 start app.js -i max) runs multiple instances across all available cores and load-balances traffic between them, dramatically improving throughput.
+- Using pm2 reload instead of pm2 restart enables code updates without downtime. In cluster mode, PM2 restarts workers one at a time, ensuring at least one instance is always available to handle requests during deployments.
+- To ensure applications restart after server reboots, you must run both pm2 startup (which generates and registers a systemd service) and pm2 save (which saves the current process list). Missing either step means apps won’t auto-restart.
+- The ecosystem.config.js file replaces unwieldy command-line flags with a clean JavaScript configuration. It manages multiple apps, environment variables, cluster settings, and deployment environments in one maintainable location.
+- Production security isn’t a single solution; it requires running as a non-root user, configuring a firewall (UFW), using a reverse proxy (Nginx/Apache for SSL termination and attack mitigation, and protecting secrets through environment variables rather than hardcoding them.
+- PM2 automatically captures application logs, but they grow indefinitely by default. Installing pm2 install pm2-logrotate enables automatic log rotation and retention policies, preventing logs from consuming all available disk space over time.
+- PM2 and Docker solve different problems: PM2 manages Node.js processes while Docker provides environment isolation. The best practice for containerized deployments is using pm2-runtime inside Docker containers to get both container portability and advanced Node.js process management features.
+
+## Installing PM2 on your VPC globally
+
+```
+npm install pm2 -g
+
+# verify installation
+pm2 --version
+```
+
+## Start WebApplication with PM2
+
+Instead of running `node server.js`, you can now start the application using PM2:
+
+```
+pm2 start app.js
+```
+
+PM2 will start the application in the background and output a table with process information:
+
+```
+[PM2] Starting /home/gbsadmin/gbs-self-hosting/server.js in fork_mode (1 instance)
+[PM2] Done.
+┌────┬───────────┬─────────────┬─────────┬─────────┬──────────┬────────┐
+│ id │ name      │ namespace   │ version │ mode    │ pid      │ uptime │
+├────┼───────────┼─────────────┼─────────┼─────────┼──────────┼────────┤
+│ 0  │ server    │ default     │ 1.0.0   │ fork    │ 47372    │ 0s     │
+└────┴───────────┴─────────────┴─────────┴─────────┴──────────┴────────┘
+```
+
+Your application is now running as a background process. You can test this using curl:
+
+curl http://localhost:3000
+
+## Basic PM2 Commands
+
+PM2 provides a simple set of commands for managing your processes. Here are the most common ones:
+
+| Command |	Description |
+| ------- |:-----------:|
+| pm2 start ***script*** 	| Starts the application. |
+| pm2 list 	            | Lists all applications managed by PM2. |
+| pm2 stop ***id or name*** 	| Stops a specific application. |
+| pm2 restart ***id or name*** |	Restarts a specific application. |
+| pm2 info ***id or name*** |	Displays detailed information about a process.    |
+| pm2 logs ***id or name*** |	Shows real-time logs for a specific application.  |
+| pm2 monit |	Opens a terminal-based dashboard for monitoring.           |
+| pm2 delete ***id or name*** |	Stops and removes an application from the PM2 list. |
+
+
+Note on id vs. name: When running in cluster mode, multiple processes will share the same name. Running a command like pm2 stop app will affect all processes in that cluster. To manage a single specific instance, you must use its unique id.
+
+## Start in cluster mode
+
+```
+# Stop application
+pm2 delete server
+
+# Start the app using all available cores
+pm2 start server.js -i max
+```
+
+## Zero-Downtime Reloads
+
+```
+pm2 reload app
+```
+
+**Important:** If you use pm2 reload on an application running in fork mode (a single instance), it will simply fall back to the behavior of pm2 restart, which will cause downtime.
+
+## Saving the Process List for Server Reboots
+
+```
+# Run the startup command:
+pm2 startup
+
+# PM2 will output a command specific to your system (usually using systemd on modern Ubuntu). You must copy and run this command:
+# [PM2] To setup the Startup Script, copy/paste the following command:
+sudo env PATH=$PATH:/home/gbsadmin/.nvm/versions/node/v24.12.0/bin /home/gbsadmin/.nvm/versions/node/v24.12.0/lib/node_modules/pm2/bin/pm2 startup systemd -u gbsadmin --hp /home/gbsadmin
+
+# Finally, save your current process list. PM2 will remember these applications and restart them when it launches:
+pm2 save
+```
+
+To get rid of automatic startup execute the following command:
+
+```
+# [PM2] Remove init script via:
+$ pm2 unstartup systemd
+```
+
+## Configuring a Basic Firewall (UFW)
+
+The ufw (Uncomplicated Firewall) utility is a standard, easy-to-use firewall for Ubuntu. You should only allow traffic to the specific ports you need.
+
+    # Allow SSH: This is essential so you do not lock yourself out of the server.
+
+    sudo ufw allow OpenSSH
+
+    # Allow HTTP/HTTPS: If you are using a reverse proxy like Nginx (recommended), you should allow traffic on ports 80 and 443.
+
+    sudo ufw allow 'Nginx Full'
+
+    # Deny Other Ports: Your Node.js application port (e.g., 3000) should not be publicly accessible. The firewall should block it by default, and only Nginx (running on the same server) should be able to access it.
+
+    # Enable UFW:
+
+    sudo ufw enable
+
+This configuration ensures that the public can only access your web server, which then securely forwards requests to your PM2-managed application.
+
+# Run PM2 Inside a Docker Container
+
+The “Both” Strategy (Recommended for Docker Users): A very common and powerful pattern is to use PM2 inside a Docker container Instead of running node app.js as your container’s CMD, you use `pm2-runtime ecosystem.config.js`. This gives you the best of both worlds. Docker provides the environment isolation and portability. PM2 manages the Node.js process inside the container, giving you cluster mode (to use all CPU cores allocated to the container) and zero-downtime reloads. The pm2-runtime command is specifically designed to run PM2 in the foreground, which is what Docker’s container lifecycle requires.
+
+
+# CI/CD and Deployment Automation
+
+PM2 is easily integrated into an automated deployment pipeline (CI/CD). Instead of manually running git pull and pm2 reload on your server, you can use tools like GitHub Actions or Jenkins.
+
+A typical deployment script in your CI/CD pipeline might look like this:
+
+#!/bin/bash
+# deploy.sh
+
+# 1. Navigate to the application directory
+cd /var/www/my-app
+
+# 2. Pull the latest code from the main branch
+git pull origin main
+
+# 3. Install or update dependencies
+npm install --production
+
+# 4. Reload the application with PM2
+# This will perform a zero-downtime reload
+pm2 reload ecosystem.config.js --env production
+
+In your GitHub Actions workflow, you would have a “Deploy” step that uses SSH to run this deploy.sh script on your server after your tests have passed. The pm2 reload command is the key, as it updates the application without any downtime for your users.
 
 
 # OLDSTUFF REWORK NEEDED Setup of GBS Infrastructure
