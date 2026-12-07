@@ -411,19 +411,6 @@ In your GitHub Actions workflow, you would have a “Deploy” step that uses SS
 
 # OLDSTUFF REWORK NEEDED Setup of GBS Infrastructure
 
-1. **SSH into your server**:
-
-   ```bash
-   ssh root@your_server_ip
-   ```
-
-2. **Download this repository gbs-self-hosting**:
-
-   ```bash
-   git clone https://git-codecommit.eu-central-1.amazonaws.com/v1/repos/gbs-self-hosting
-   ```
-
-   **ToDo (HEM):** Move private AWS CodeCommit (git) repository to GitHub. At the moment you would have to install AWS cli, and modify the `.gitconfig` and `.aws/config`, `.aws/certificates` files in your `$HOME` directory on your local machine to get the git command above to work (see APPENDIX, AWS CodeCommit). I would have to setup a download-user in AWS IAM with very limited rigths if we don't switch to GitHub.
 
 3. **Modify the variables within the deployment scripts in folder `self-hosting`**:
 
@@ -459,9 +446,6 @@ In your GitHub Actions workflow, you would have a “Deploy” step that uses SS
 
    If you've got into trouble while executing the scripts above, you can rever to the chapter _**Fixes**_ at the end of this _**Readme**_.
 
-# Run GBS webserver in standalone mode
-
-This is a NextJS **typescript** project.
 
 ## Set Environment Variables
 
@@ -489,26 +473,6 @@ If environment variable GBS_SINGLE_ORG is set to "false" you are in multiple org
 
 - RESEND*API_KEY="re*..."
 
-## Installation
-
-(Optional): install `nvm` and run `nvm use` in the root folder of this project.
-It will show you a command to run, to install the specified node version. Then run `nvm use` again. Here is the link to nvm installation steps: https://github.com/nvm-sh/nvm#install--update-script
-
-To install all necessary packages run `npm install` in the root folder of this project.
-
-```
-npm install
-```
-
-## Push the state from your Prisma schema to your database
-
-First push the prisma schema in `prisma/prisma.schema` to your database.
-
-```
-npx prisma db push
-```
-
-Then you can seed your database with initial data objects by applying the seed script `prisma/seed.sh`.
 
 ## Run in dev mode (optional)
 
@@ -518,22 +482,6 @@ npm run dev
 
 Page will be accessible under http://localhost:3000
 
-## Build Next.js standalone application
-
-```
-cd /gbs-self-hosting
-
-### install nvm (node version manager) then
-> nvm use      # switches to version specified in .nvmrc
-Found '/Users/$USER/gbs-self-hosting/.nvmrc' with version <24.12.0>
-Now using node v24.12.0 (npm v11.17.0)
-```
-
-Once the deployment completes, your Next.js app will be available at:
-
-```
-http://your-provided-domain.com
-```
 
 # Fixes
 
